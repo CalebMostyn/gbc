@@ -85,21 +85,26 @@ void DrawMainScreen(void) {
         start = false;
     }
 
-    if (GuiButton((Rectangle){ 10, 130, 100, 50 }, "Screenshot LCD")) {
-        screenshot_lcd("gbc_screenshot.png");
-    }
 
     if (rom_loaded) {
-        // lcd_frame_buffer[0] = 0b11000011;
         if (!start && GuiButton((Rectangle){ 10, 70, 100, 50 }, "Start")) {
             start = true;
         }
+
+        if (GuiButton((Rectangle){ 10, 130, 100, 50 }, "Screenshot LCD")) {
+            screenshot_lcd("gbc_screenshot.png");
+        }
+
         DrawText("Display Scale", 120, 10, 10, BLACK);
         GuiSlider((Rectangle){120, 30, 100, 10}, "", "", &scale_slider_val, 1, 5);
         pixel_scale = (int)scale_slider_val;
+
         DrawText("Clock Speed", 120, 50, 10, BLACK);
         GuiSlider((Rectangle){120, 70, 100, 10}, "", "", &speed_slider_val, 0.1f, 5);
         clock_speed_multiplier = speed_slider_val;
+
+        GuiToggle((Rectangle){120, 100, 100, 50}, "B&W Pallete", &bw_color_enabled);
+
         DrawRectangle((GetScreenWidth() - (LCD_RES_X + 2) * pixel_scale) / 2, (GetScreenHeight() - (LCD_RES_Y + 2) * pixel_scale) / 2, (LCD_RES_X + 2) * pixel_scale, (LCD_RES_Y + 2) * pixel_scale, BLACK);
         if (start) render_lcd();
     }
